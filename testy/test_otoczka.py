@@ -6,7 +6,7 @@ import pytest
 from toolbox import (
     Dane, Punkt, Wielokat, WczytajDane, ZapiszDane, punkt, zakret,
 )
-from toolbox.otoczka import (
+from otoczka import (
     ALGORYTMY, otoczka_graham, otoczka_naiwna, otoczka_przyrostowa,
 )
 

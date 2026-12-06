@@ -9,13 +9,17 @@ Dla każdego pliku i algorytmu:
   * sprawdza, czy wszystkie algorytmy dały ten sam wynik,
   * zapisuje plik wyniku w wyniki/otoczka/<zestaw>_<algorytm>.txt
     (punkty wejściowe, otoczka w sekcji [polygon] i statystyki w [info]).
+
+Bibliotekę toolbox traktujemy tu jak zwykłą zależność: wczytujemy i zapisujemy
+dane jej funkcjami, a algorytmy bierzemy z modułu otoczka.py leżącego obok
+tego pliku.
 """
 import sys
 from pathlib import Path
 from time import perf_counter
 
 from toolbox import Dane, Wielokat, WczytajDane, ZapiszDane
-from toolbox.otoczka import ALGORYTMY
+from otoczka import ALGORYTMY
 
 WEJSCIE = Path("dane") / "otoczka"
 WYJSCIE = Path("wyniki") / "otoczka"

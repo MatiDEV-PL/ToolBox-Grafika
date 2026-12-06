@@ -20,7 +20,8 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["testy"]
-pythonpath = ["src"]
+# "src" to biblioteka, "." to skrypty i moduly z katalogu glownego (np. otoczka.py)
+pythonpath = ["src", "."]
 # Czytelne wyjście w terminalu: kolor gdy obslugiwany, krotkie tracebacki
 # i -s, zeby print() z testow trafialy na ekran
 addopts = "-v --color=auto --tb=short -s"

@@ -4,6 +4,12 @@ Otoczka wypukła zbioru punktów: trzy algorytmy.
 Otoczka to najmniejszy wypukły wielokąt, który zawiera wszystkie punkty.
 Wierzchołki otoczki to te punkty, które leżą "na brzegu" i są jego rogami.
 
+Ten moduł NIE jest częścią biblioteki toolbox — korzysta z niej. Importuje
+tylko publiczny interfejs pakietu (Punkt, SortLex, zakret), więc wystarczy,
+żeby toolbox był zainstalowany i podpięty na ścieżce Pythona:
+
+    from toolbox import Punkt, SortLex, zakret
+
 Umowy, wspólne dla wszystkich trzech algorytmów:
 
 * wynik to lista wierzchołków (Punkt) w kolejności ZGODNEJ z ruchem wskazówek
@@ -24,15 +30,14 @@ Algorytmy:
     otoczka_graham        O(n log n); sortowanie kątowe wokół najniższego
                           punktu i przejście ze stosem
 
-Orientację punktów sprawdza zakret() z geometria.py (z tolerancją EPS).
+Orientację punktów sprawdza zakret() z toolbox (z tolerancją EPS).
 """
 from __future__ import annotations
 
 from functools import cmp_to_key
 from typing import Callable, Iterable
 
-from .geometria import SortLex, zakret
-from .punkty import Punkt
+from toolbox import Punkt, SortLex, zakret
 
 Otoczka = list  # lista Punktow
 

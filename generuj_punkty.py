@@ -13,6 +13,7 @@ Powstają pliki w folderze dane/otoczka/:
     kolo_100.txt      100 punktów na okręgu (każdy jest wierzchołkiem otoczki)
 
 Ziarno losowania jest stałe, więc za każdym razem wychodzą te same pliki.
+Dane zapisujemy funkcjami biblioteki toolbox.
 """
 import random
 from math import cos, pi, sin

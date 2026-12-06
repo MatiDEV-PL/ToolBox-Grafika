@@ -308,12 +308,40 @@ Wiersz ma 12 liczb: odcinek 1 (4 współrzędne), kolor 1, odcinek 2
 ## Struktura projektu
 
 ```
-src/toolbox/
+src/toolbox/       biblioteka (tylko kod do importu)
     punkty.py      Punkt i punkty specjalne
     kolory.py      PodstawoweKolory
     geometria.py   Obiekt, Parametryka, Orientacja, CCW, SortLex
     kontener.py    Kontener
     pliki.py       format pliku i operacje I/O
     _version.py    wersja pakietu
+otoczka.py         algorytmy otoczki wypukłej (używa toolbox, nie jest jego częścią)
+otoczka_uruchom.py skrypt: liczy otoczki dla plików z dane/otoczka/
+generuj_punkty.py  skrypt: tworzy pliki z punktami w dane/otoczka/
 testy/             testy pytest
 ```
+
+## Otoczka wypukła
+
+Otoczka nie jest częścią biblioteki — leży w `otoczka.py` w katalogu głównym
+i korzysta z `toolbox` jak z każdej innej zależności:
+
+```python
+from toolbox import Punkt
+from otoczka import otoczka_graham, ALGORYTMY
+
+punkty = [Punkt(0, 0), Punkt(4, 0), Punkt(4, 4), Punkt(0, 4), Punkt(2, 2)]
+[p.wspolrzedne for p in otoczka_graham(punkty)]   # [(0,0), (0,4), (4,4), (4,0)]
+```
+
+Dostępne są `otoczka_naiwna`, `otoczka_przyrostowa`, `otoczka_graham` oraz
+słownik `ALGORYTMY` (`naiwny`, `przyrostowy`, `graham`). Wynik to lista
+wierzchołków zgodnie z ruchem wskazówek zegara, od punktu najbardziej na lewo.
+
+Uruchomienie na plikach z `dane/otoczka/` (z katalogu projektu):
+
+```powershell
+.\.venv\Scripts\python.exe otoczka_uruchom.py
+.\.venv\Scripts\python.exe otoczka_uruchom.py dane/otoczka/punkty_100.txt
+```
+
